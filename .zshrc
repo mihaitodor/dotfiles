@@ -112,6 +112,14 @@ source "${HOME}/.config/broot/launcher/bash/br"
 # Kubernetes
 alias k='kubectl'
 alias kb='kubie'
+function klogs () {
+  if (( $# == 0 )); then
+    echo "usage: klogs [extra kubectl logs args...] app-name" >&2
+    return 1
+  fi
+  local app="${@: -1}"
+  kubectl logs -l "app=${app}" --prefix --all-containers --max-log-requests 10 "${@:1:${#}-1}"
+}
 
 # Benthos
 alias benthos='redpanda-connect'
